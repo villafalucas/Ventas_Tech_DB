@@ -1,9 +1,8 @@
--- ------------------------------------------------------------
 -- Consulta 1: Resumen ejecutivo mensual
 -- Muestra el total facturado, cantidad de pedidos y ticket promedio por mes.
--- ------------------------------------------------------------
+
 SELECT 
-   EXTRACT(MONTH FROM fecha_venta)AS mes,
+    MONTH(fecha_venta) AS mes,
     SUM(cantidad * precio_unitario) AS total_facturado,
     COUNT(*) AS cantidad_pedidos,
     AVG(cantidad * precio_unitario) AS ticket_promedio
@@ -12,10 +11,10 @@ GROUP BY MONTH(fecha_venta)
 ORDER BY mes ASC;
 
 
--- ------------------------------------------------------------
+
 -- Consulta 2: Ranking de productos (Top 5)
 -- Muestra los 5 productos con mayor facturación y sus unidades vendidas.
--- ------------------------------------------------------------
+
 SELECT TOP (5)
     id_producto,
     SUM(cantidad) AS unidades_vendidas,
@@ -25,10 +24,10 @@ GROUP BY id_producto
 ORDER BY total_generado DESC;
 
 
--- ------------------------------------------------------------
+
 -- Consulta 3: Clientes recurrentes
 -- Muestra los clientes que realizaron más de un pedido, su frecuencia y gasto total.
--- ------------------------------------------------------------
+
 SELECT 
     id_cliente,
     COUNT(*) AS cantidad_pedidos,
@@ -39,10 +38,11 @@ HAVING COUNT(*) > 1
 ORDER BY cantidad_pedidos DESC;
 
 
--- ------------------------------------------------------------
+
 -- Consulta 4: Meses por encima/por debajo del promedio
 -- Compara el total facturado mensual contra el promedio mensual general.
--- ------------------------------------------------------------
+
+
 WITH ventas_mensuales AS (
     SELECT 
         MONTH(fecha_venta) AS mes,
@@ -53,18 +53,16 @@ WITH ventas_mensuales AS (
 SELECT 
     mes,
     total_mes,
-    CASE 
-        WHEN total_mes >= (SELECT AVG(total_mes) FROM ventas_mensuales) 
-            THEN 'Por encima'
-        ELSE 'Por debajo'
-    END AS rendimiento_promedio
+    IIF(total_mes >= (SELECT AVG(total_mes) FROM ventas_mensuales),
+        'Por encima',
+        'Por debajo') AS rendimiento_promedio
 FROM ventas_mensuales
 ORDER BY mes ASC;
 
 
--- ============================================================
+
 -- BLOQUE DE CIERRE: Hallazgos clave del análisis
--- ============================================================
+
 /*
 HALLAZGOS DE NEGOCIO (Análisis de resultados sobre Ventas_Tech_DB):
 
