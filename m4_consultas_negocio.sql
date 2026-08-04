@@ -67,14 +67,15 @@ ORDER BY mes ASC;
 HALLAZGOS DE NEGOCIO (Análisis de resultados sobre Ventas_Tech_DB):
 
 1. Concentración de facturación en el Top 3 de productos:
-   El ranking muestra que una minoría de productos (encabezados por el id_producto más alto en facturación) 
-   genera más del 50% del total acumulado, lo que sugiere una alta dependencia en pocos ítems del catálogo.
+   Según el ranking (Consulta 2), el Top 3 de productos concentra el 100% del total facturado.
+   Esto indica una alta dependencia en pocos ítems del catálogo.
 
 2. Frecuencia de recompra reducida en la cartera de clientes:
-   El filtro de clientes recurrentes (HAVING COUNT(*) > 1) revela una baja proporción de clientes con compras 
-   múltiples, lo que señala una oportunidad para diseñar estrategias de fidelización o remarketing.
+   Según la Consulta 3, de 5 clientes totales, 5 son recurrentes (más de un pedido).
+   En términos relativos: los clientes recurrentes representan 100% del total.
 
 3. Estacionalidad en la facturación mensual:
-   La comparativa contra el promedio general evidencia meses con caídas pronunciadas respecto a la media, 
-   lo que permitirá al equipo comercial ajustar las campañas de promoción previa al reporte en Power BI.
+   Según la Consulta 4, existen 1 meses por encima del promedio y 0 meses por debajo.
+   Dado que el dataset tiene ventas solo en marzo, el comportamiento mensual queda concentrado en ese mes.
 */
+
