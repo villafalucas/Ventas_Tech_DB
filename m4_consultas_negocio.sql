@@ -42,7 +42,6 @@ ORDER BY cantidad_pedidos DESC;
 -- Consulta 4: Meses por encima/por debajo del promedio
 -- Compara el total facturado mensual contra el promedio mensual general.
 
-
 WITH ventas_mensuales AS (
     SELECT 
         MONTH(fecha_venta) AS mes,
@@ -53,11 +52,14 @@ WITH ventas_mensuales AS (
 SELECT 
     mes,
     total_mes,
-    IIF(total_mes >= (SELECT AVG(total_mes) FROM ventas_mensuales),
-        'Por encima',
-        'Por debajo') AS rendimiento_promedio
+    CASE 
+        WHEN total_mes >= (SELECT AVG(total_mes) FROM ventas_mensuales)
+            THEN 'Por encima'
+        ELSE 'Por debajo'
+    END AS rendimiento_promedio
 FROM ventas_mensuales
 ORDER BY mes ASC;
+
 
 
 
