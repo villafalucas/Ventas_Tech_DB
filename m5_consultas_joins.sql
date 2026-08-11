@@ -106,7 +106,6 @@ VALUES
 (3, 3, 2, 900.00,  '2024-03-07'),
 (4, 4, 1, 120.00,  '2024-03-08');
 
--- Presencial: agrega otras combinaciones
 INSERT INTO ventas_presenciales (id_cliente, id_producto, id_territorio, cantidad, monto_total, fecha)
 VALUES
 (1, 5, 1, 1, 95.00,  '2024-03-10'),
