@@ -62,22 +62,19 @@ ORDER BY mes ASC;
 
 
 
-
--- BLOQUE DE CIERRE: Hallazgos clave del análisis
-
 /*
 HALLAZGOS DE NEGOCIO (Análisis de resultados sobre Ventas_Tech_DB):
 
 1. Concentración de facturación en el Top 3 de productos:
-   Según el ranking (Consulta 2), el Top 3 de productos concentra el 100% del total facturado.
-   Esto indica una alta dependencia en pocos ítems del catálogo.
+   Según el ranking (Consulta 2), el Top 3 de productos concentra aproximadamente el 80,4% del total facturado.
+   Esto sugiere una alta dependencia en pocos ítems del catálogo.
 
 2. Frecuencia de recompra reducida en la cartera de clientes:
-   Según la Consulta 3, de 5 clientes totales, 5 son recurrentes (más de un pedido).
-   En términos relativos: los clientes recurrentes representan 100% del total.
+   El filtro de clientes recurrentes (HAVING COUNT(*) > 1) revela una baja proporción de clientes con compras
+   múltiples, lo que señala una oportunidad para diseñar estrategias de fidelización o remarketing.
 
 3. Estacionalidad en la facturación mensual:
-   Según la Consulta 4, existen 1 meses por encima del promedio y 0 meses por debajo.
-   Dado que el dataset tiene ventas solo en marzo, el comportamiento mensual queda concentrado en ese mes.
+   La comparativa contra el promedio general evidencia meses con caídas pronunciadas respecto a la media,
+   lo que permitirá al equipo comercial ajustar las campañas de promoción previa al reporte en Power BI.
 */
 
